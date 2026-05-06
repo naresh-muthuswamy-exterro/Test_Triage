@@ -1,0 +1,146 @@
+Test Scenario ID,Test Scenario Name,Test Case ID,Test Case Name,Test Steps,Expected Result,Priority,Test Type,Prerequisites,Test Data,Playwright Script Validation
+TS001,PRECIOUS.EO1 Evidence File Validation,TC001,Verify Evidence File Exists,"1. Navigate to Datasets folder
+2. Check for PRECIOUS.EO1 file existence
+3. Verify file size and properties
+4. Validate file accessibility","Evidence file exists in correct location
+File size is greater than 0 bytes
+File has valid modification date
+File is accessible for reading",High,Functional,"FTK Triage application installed
+Datasets folder exists
+PRECIOUS.EO1 file available",PRECIOUS.EO1 file,precious-eo1-web-validation.spec.ts - checkEvidenceFile() function
+TS001,PRECIOUS.EO1 Evidence File Validation,TC002,Verify File Format and Integrity,"1. Check file extension (.EO1)
+2. Validate file header signature
+3. Verify file is not corrupted
+4. Check file size matches expected forensic image","File has .EO1 extension
+File header contains valid E01 signature
+File integrity check passes
+File size indicates valid forensic image",High,Functional,Valid PRECIOUS.EO1 forensic image,PRECIOUS.EO1 file,precious-eo1-web-validation.spec.ts - checkEvidenceFile() function + Manual verification
+TS002,Web Application Access and Navigation,TC003,Verify Application Launch,"1. Navigate to BASE_URL (http://127.0.0.1:8000)
+2. Wait for page to load completely
+3. Check page title contains forensic keywords
+4. Verify main navigation elements","Application loads successfully
+Page title contains 'FTK' or 'Triage' or 'Forensic'
+Main navigation interface is visible
+No console errors during load",High,Functional,"FTK Triage web service running
+Network connectivity available",Base URL: http://127.0.0.1:8000,precious-eo1-web-validation.spec.ts - beforeEach() and 'verify evidence file and application access' test
+TS002,Web Application Access and Navigation,TC004,Verify Navigation Interface,"1. Locate main navigation elements
+2. Check for triage interface components
+3. Verify header/navbar visibility
+4. Validate UI responsiveness","Navigation interface found using selectors
+Triage interface components visible
+Header/navbar elements present
+UI responds to user interactions",Medium,UI/UX,Application successfully loaded,N/A,precious-eo1-web-validation.spec.ts - 'verify evidence file and application access' test - navigation selectors validation
+TS003,Evidence File Selection Process,TC005,Locate File Input Element,"1. Search for file input using multiple selectors
+2. Check for browse/select buttons
+3. Verify file input accepts .EO1 files
+4. Validate input element accessibility","File input element found
+Browse button located if needed
+Input accepts .EO1 file format
+Element is accessible and enabled",High,Functional,Web application loaded successfully,File input selectors,precious-eo1-web-validation.spec.ts - 'select evidence file and start triage' test - file input location logic
+TS003,Evidence File Selection Process,TC006,Select Evidence File,"1. Click file input or browse button
+2. Navigate to evidence file location
+3. Select PRECIOUS.EO1 file
+4. Verify file selection confirmation","File dialog opens successfully
+Evidence file can be located
+File selection completes without errors
+Selected file name displayed in UI",High,Functional,"File input element available
+PRECIOUS.EO1 file exists",EVIDENCE_PATH: Datasets/PRECIOUS.EO1,precious-eo1-web-validation.spec.ts - 'select evidence file and start triage' test - setInputFiles() operation
+TS004,Triage Process Initiation,TC007,Locate and Verify Triage Button,"1. Search for triage button using selectors
+2. Verify button visibility and state
+3. Check button is enabled after file selection
+4. Validate button text/label","Triage button found using selectors
+Button is visible on the interface
+Button becomes enabled after file selection
+Button has appropriate label (Triage/Start/Analyze)",High,Functional,Evidence file selected successfully,Triage button selectors,precious-eo1-web-validation.spec.ts - 'select evidence file and start triage' test - triage button location and validation
+TS004,Triage Process Initiation,TC008,Start Triage Process,"1. Click the triage button
+2. Verify triage initiation
+3. Check for progress indicators
+4. Monitor initial triage response","Triage button click successful
+Triage process starts immediately
+Progress indicators appear
+No error messages during initiation",Critical,Functional,"Triage button available and enabled
+Evidence file properly selected",N/A,precious-eo1-web-validation.spec.ts - 'select evidence file and start triage' test - button click and waitForTriageCompletion() function
+TS005,Triage Progress Monitoring,TC009,Monitor Triage Progress,"1. Wait for progress indicators to appear
+2. Monitor progress bar/status updates
+3. Check for intermediate status messages
+4. Verify progress percentage updates","Progress indicators visible within 60 seconds
+Progress bar shows incremental updates
+Status messages indicate processing stages
+Progress percentage increases over time",High,Functional,Triage process initiated successfully,TRIAGE_TIMEOUT: 30 minutes,precious-eo1-web-validation.spec.ts - waitForTriageCompletion() function - progress monitoring logic
+TS005,Triage Progress Monitoring,TC010,Validate Progress Completion Detection,"1. Monitor for completion indicators
+2. Check for 100% progress status
+3. Verify completion messages
+4. Validate final status updates","Completion indicators detected
+Progress reaches 100%
+Completion messages displayed
+Final status shows 'complete/done/finished'",Critical,Functional,Triage process running,Progress completion selectors,precious-eo1-web-validation.spec.ts - waitForTriageCompletion() function - completion detection waitForFunction()
+TS006,Triage Results Validation,TC011,Locate Results Section,"1. Search for results/summary sections
+2. Verify results interface visibility
+3. Check for analysis data display
+4. Validate results accessibility","Results section found using selectors
+Results interface is visible
+Analysis data is displayed
+Results are accessible for review",High,Functional,Triage process completed successfully,Results section selectors,precious-eo1-web-validation.spec.ts - 'validate triage results and evidence analysis' test - results section location
+TS006,Triage Results Validation,TC012,Validate Evidence Analysis Data,"1. Review triage summary information
+2. Check for evidence metadata
+3. Verify analysis statistics
+4. Validate forensic findings","Triage summary contains relevant data
+Evidence metadata is accurate
+Analysis statistics are reasonable
+Forensic findings are properly displayed",Critical,Functional,Triage results available,Expected analysis data,precious-eo1-web-validation.spec.ts - 'validate triage results and evidence analysis' test - results validation logic
+TS007,Error Handling and Edge Cases,TC013,Handle Missing Evidence File,"1. Attempt triage without evidence file
+2. Verify error handling
+3. Check error message clarity
+4. Validate recovery process","Appropriate error message displayed
+Error handling prevents application crash
+Error message clearly indicates missing file
+User can recover and retry process",Medium,Negative Testing,Application loaded without evidence file,N/A,Not covered in current script - Requires additional test case for negative scenario
+TS007,Error Handling and Edge Cases,TC014,Handle Invalid File Format,"1. Select non-EO1 file format
+2. Attempt to start triage
+3. Verify format validation
+4. Check error messaging","File format validation occurs
+Invalid format rejected appropriately
+Clear error message about file format
+User guided to select correct format",Medium,Negative Testing,Application loaded with invalid file,Invalid file (non-EO1 format),Not covered in current script - Requires additional test case for invalid file format
+TS008,Performance and Timeout Validation,TC015,Validate Triage Timeout Handling,"1. Monitor triage duration
+2. Check timeout configuration (30 minutes)
+3. Verify timeout behavior if exceeded
+4. Validate timeout error handling","Triage completes within timeout period
+Timeout configuration properly set
+Appropriate handling if timeout exceeded
+Clear messaging about timeout issues",Medium,Performance,Large evidence file for timeout testing,TRIAGE_TIMEOUT: 1800000ms,precious-eo1-web-validation.spec.ts - TRIAGE_TIMEOUT constant and test.setTimeout() configuration
+TS008,Performance and Timeout Validation,TC016,Validate Application Responsiveness,"1. Monitor UI responsiveness during triage
+2. Check for memory usage
+3. Verify browser performance
+4. Validate concurrent operations","UI remains responsive during processing
+Memory usage stays within acceptable limits
+Browser performance is maintained
+Application handles concurrent operations",Low,Performance,Triage process running,Performance monitoring tools,Not covered in current script - Requires additional performance monitoring implementation
+TS009,Cross-Browser Compatibility,TC017,Validate Chrome Browser Support,"1. Run tests in Chrome browser
+2. Verify all functionality works
+3. Check for browser-specific issues
+4. Validate performance in Chrome","All test cases pass in Chrome
+No browser-specific functionality issues
+Performance meets expectations
+UI renders correctly in Chrome",Medium,Compatibility,Chrome browser installed,Chrome browser,precious-eo1-web-validation.spec.ts - Can be executed with --project=chromium in Playwright config
+TS009,Cross-Browser Compatibility,TC018,Validate Firefox Browser Support,"1. Run tests in Firefox browser
+2. Verify all functionality works
+3. Check for browser-specific issues
+4. Validate performance in Firefox","All test cases pass in Firefox
+No browser-specific functionality issues
+Performance meets expectations
+UI renders correctly in Firefox",Medium,Compatibility,Firefox browser installed,Firefox browser,precious-eo1-web-validation.spec.ts - Can be executed with --project=firefox in Playwright config
+TS010,Security and Data Validation,TC019,Validate File Path Security,"1. Check file path handling
+2. Verify no path traversal vulnerabilities
+3. Validate file access permissions
+4. Check for secure file handling","File paths handled securely
+No path traversal vulnerabilities
+Proper file access permissions enforced
+Secure file upload/processing",Low,Security,Security testing tools available,Various file path inputs,Not covered in current script - Requires additional security testing implementation
+TS010,Security and Data Validation,TC020,Validate Evidence Data Integrity,"1. Compare input evidence with processed data
+2. Verify no data corruption during processing
+3. Check hash validation if available
+4. Validate forensic chain of custody","Evidence data integrity maintained
+No corruption during processing
+Hash validation passes if implemented
+Chain of custody preserved",High,Security,Original evidence file with known hash,Evidence file hash values,Not covered in current script - Requires additional integrity validation implementation

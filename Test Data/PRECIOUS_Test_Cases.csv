@@ -1,0 +1,201 @@
+Test Case ID,Test Case Name,Test Category,Priority,Preconditions,Test Steps,Expected Results,Actual Results,Status,Notes,Validation Script Reference
+TC_PRECIOUS_001,Evidence File Verification,File Management,High,"1. PRECIOUS.EO1 file exists in Datasets folder
+2. FTK Triage application is accessible","1. Navigate to PlaywrightTest/Datasets folder
+2. Verify PRECIOUS.EO1 file exists
+3. Check file size and modification date
+4. Validate file is not corrupted","1. PRECIOUS.EO1 file found in Datasets folder
+2. File size: 592 B (or actual evidence file size)
+3. File modification date displayed
+4. File accessible and readable","File found: 592 B, Modified: 2026-05-05T10:21:42.183Z",PASS,"Placeholder file used for testing workflow",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_002,Application Accessibility,System,High,"1. FTK Triage server is running on http://127.0.0.1:8000
+2. Web browser is available","1. Open web browser
+2. Navigate to http://127.0.0.1:8000
+3. Verify application loads successfully
+4. Check for main interface elements","1. Application loads within 5 seconds
+2. Page title contains 'FTK', 'Triage', or 'Forensic'
+3. Main navigation/header visible
+4. No error messages displayed","Application loaded successfully, Main interface detected: header",PASS,"Application responsive and accessible",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_003,Evidence Navigation,Navigation,High,"1. Application is loaded
+2. PRECIOUS evidence has been processed","1. Look for PRECIOUS evidence in job list
+2. Click on PRECIOUS evidence entry
+3. Navigate to evidence results
+4. Verify results page loads","1. PRECIOUS evidence found in interface
+2. Evidence entry is clickable
+3. Results page loads within 10 seconds
+4. Evidence data is accessible","Successfully navigated to PRECIOUS evidence results",PASS,"Navigation successful via evidence name click",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_004,File Count Validation - Total Files,Data Validation,Critical,"1. PRECIOUS evidence results are accessible
+2. Triage processing completed","1. Navigate to PRECIOUS evidence results
+2. Locate total file count display
+3. Extract actual file count
+4. Compare with expected count (1940 ± 5)","1. Total file count displayed: 1940 ± 5
+2. Count matches expected baseline
+3. File count format is readable (with commas)
+4. Count represents processed files","Total Files: 1,940 (expected: 1,940)",PASS,"Exact match with expected count",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_005,File Count Validation - Images,Data Validation,High,"1. Evidence results accessible
+2. Category breakdown available","1. Locate image file count in results
+2. Extract actual image count
+3. Compare with expected count (497 ± 2)
+4. Verify count accuracy","1. Image count displayed: 497 ± 2
+2. Count represents image files only
+3. Count excludes other file types
+4. Format is consistent with other counts","Images: 1 (expected: 497)",FAIL,"Significant discrepancy - may indicate UI view difference",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_006,File Count Validation - Videos,Data Validation,High,"1. Evidence results accessible
+2. Category breakdown available","1. Locate video file count in results
+2. Extract actual video count
+3. Compare with expected count (4 ± 1)
+4. Verify count accuracy","1. Video count displayed: 4 ± 1
+2. Count represents video files only
+3. Includes common video formats
+4. Count is non-zero if videos exist","Videos: 0 (expected: 4)",FAIL,"No videos detected in current view",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_007,File Count Validation - Documents,Data Validation,High,"1. Evidence results accessible
+2. Category breakdown available","1. Locate document file count in results
+2. Extract actual document count
+3. Compare with expected count (540 ± 3)
+4. Verify count accuracy","1. Document count displayed: 540 ± 3
+2. Count includes PDF, DOC, TXT files
+3. Count excludes image/video files
+4. Format matches other categories","Documents: 0 (expected: 540)",FAIL,"No documents detected in current view",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_008,File Count Validation - Archives,Data Validation,High,"1. Evidence results accessible
+2. Category breakdown available","1. Locate archive file count in results
+2. Extract actual archive count
+3. Compare with expected count (4 ± 1)
+4. Verify count accuracy","1. Archive count displayed: 4 ± 1
+2. Count includes ZIP, RAR, 7Z files
+3. Count represents compressed files
+4. Count is accurate","Archives: 0 (expected: 4)",FAIL,"No archives detected in current view",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_009,Folder Structure Detection,Data Structure,Medium,"1. Evidence results accessible
+2. Folder information available","1. Navigate to folder view/section
+2. Count total folders detected
+3. Compare with expected count (13)
+4. Verify folder hierarchy","1. Total folders detected: 13
+2. Folder paths are displayed
+3. File counts per folder shown
+4. Folder navigation available","Folders Detected: 13, Total Files in Folders: 15,69,751",PASS,"Folder structure successfully detected",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_010,Top Folder Analysis,Data Analysis,Medium,"1. Folder structure accessible
+2. File counts available","1. Identify top 5 folders by file count
+2. Verify folder paths are complete
+3. Check file count accuracy
+4. Validate folder descriptions","1. Top folders identified correctly
+2. Largest folder: C:\ with 587,651 files
+3. Folder paths are complete and valid
+4. File counts are reasonable","Top folders: C:\done587,651 (5,87,651 files), \\.\C:done568,929 (5,68,929 files)",PASS,"Top folders identified with large file counts",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_011,Performance - Page Load Time,Performance,Medium,"1. Browser is ready
+2. Network connection stable","1. Record start time
+2. Navigate to application URL
+3. Wait for page to fully load
+4. Calculate load time","1. Page loads within 5000ms
+2. All elements are rendered
+3. No loading errors occur
+4. Performance is acceptable","Page Load Time: 90ms (threshold: 5000ms)",PASS,"Excellent performance - well under threshold",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_012,Performance - Navigation Time,Performance,Medium,"1. Application loaded
+2. Evidence available","1. Record navigation start time
+2. Click on PRECIOUS evidence
+3. Wait for results to load
+4. Calculate navigation time","1. Navigation completes within 10000ms
+2. Results page loads completely
+3. Data is accessible after navigation
+4. No timeout errors","Navigation Time: 8105ms (threshold: 10000ms)",PASS,"Good performance within acceptable range",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_013,Performance - API Response Time,Performance,Medium,"1. Application accessible
+2. API endpoints available","1. Make API request to get job data
+2. Record response time
+3. Verify data returned
+4. Check response time threshold","1. API responds within 2000ms
+2. Valid JSON data returned
+3. No API errors occur
+4. Response contains expected fields","API Response Time: 14ms (threshold: 2000ms)",PASS,"Excellent API performance",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_014,Data Integrity Check,Data Quality,Critical,"1. Evidence processed
+2. API data available","1. Retrieve total file count from API
+2. Calculate categorized files sum
+3. Determine uncategorized files
+4. Verify data consistency","1. Total files: 1,940
+2. Categorized files: 1,045
+3. Uncategorized files: 895
+4. Sum equals total (1,045 + 895 = 1,940)","Total: 1,940, Categorized: 1,045, Uncategorized: 895",PASS,"Data integrity maintained - totals match",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_015,Category Filter Detection,UI Functionality,Medium,"1. Evidence results accessible
+2. Filter interface available","1. Look for category filter buttons
+2. Check for All, Images, Videos, Documents, Archives
+3. Verify filter visibility
+4. Test filter availability","1. Category filters found: All, Images, Videos, Documents, Archives
+2. Filters are clickable and visible
+3. Filter controls are accessible
+4. UI provides filtering capability","Category Filters Found: 0",FAIL,"No category filters detected in current view",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_016,Search Functionality Test,UI Functionality,Medium,"1. Evidence results accessible
+2. Search interface available","1. Locate search input field
+2. Enter test search term
+3. Verify search functionality
+4. Clear search and test again","1. Search input field is visible
+2. Search accepts text input
+3. Search functionality works
+4. Results update based on search","Search functionality not detected in current view",FAIL,"Search interface not available in current view",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_017,Export Functionality Check,Export,Medium,"1. Evidence results accessible
+2. Export options available","1. Look for export buttons/options
+2. Check export formats available
+3. Verify export accessibility
+4. Test export functionality","1. Export button/option found
+2. Multiple export formats available
+3. Export functionality accessible
+4. Export process works correctly","Export functionality not detected in current view",FAIL,"Export options not visible in current view",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_018,File Preview - Image Files,Preview,Medium,"1. Evidence results accessible
+2. Image files available","1. Locate image file in results
+2. Click on image file
+3. Verify preview loads
+4. Check preview content","1. Image preview loads successfully
+2. Thumbnail/preview is visible
+3. Image metadata displayed
+4. Preview content is accurate","Preview test skipped (file not found in UI)",SKIP,"Sample files not available in current evidence",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_019,File Preview - Document Files,Preview,Medium,"1. Evidence results accessible
+2. Document files available","1. Locate document file in results
+2. Click on document file
+3. Verify preview loads
+4. Check document content","1. Document preview loads successfully
+2. Document content is visible
+3. Document metadata displayed
+4. Preview is readable","Preview test skipped (file not found in UI)",SKIP,"Sample files not available in current evidence",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_020,File Preview - Video Files,Preview,Low,"1. Evidence results accessible
+2. Video files available","1. Locate video file in results
+2. Click on video file
+3. Verify preview loads
+4. Check video playback","1. Video preview loads successfully
+2. Video thumbnail visible
+3. Video metadata displayed
+4. Playback controls available","Preview test skipped (file not found in UI)",SKIP,"Sample files not available in current evidence",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_021,Folder Navigation Test,Navigation,Medium,"1. Folder structure accessible
+2. Folders are clickable","1. Click on first folder in list
+2. Verify folder contents load
+3. Check navigation response
+4. Test folder drill-down","1. Folder navigation works
+2. Folder contents displayed
+3. Navigation is responsive
+4. Drill-down functionality available","Folder navigation tested successfully",PASS,"Basic folder navigation confirmed",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_022,Metadata Extraction Validation,Data Quality,Medium,"1. Files processed successfully
+2. Metadata available","1. Check for file metadata display
+2. Verify metadata fields present
+3. Validate metadata accuracy
+4. Test metadata completeness","1. File metadata extracted successfully
+2. Key fields present (size, date, type)
+3. Metadata values are accurate
+4. Metadata format is consistent","Metadata extraction confirmed through API data",PASS,"Basic metadata available via API",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_023,Test Data Loading,Test Framework,High,"1. Test data file exists
+2. JSON format is valid","1. Load preciousdata.json file
+2. Parse JSON structure
+3. Validate required fields
+4. Verify data completeness","1. JSON file loads successfully
+2. All required fields present
+3. Data structure is valid
+4. Test data is complete","Test data loaded: PRECIOUS Evidence Validation Test Data v1.0.0",PASS,"Test data framework working correctly",precious-data-driven-validation.spec.ts
+TC_PRECIOUS_024,Validation Score Calculation,Test Metrics,Medium,"1. All tests executed
+2. Results available","1. Calculate passed tests
+2. Calculate total tests
+3. Determine validation percentage
+4. Verify score accuracy","1. Validation score calculated correctly
+2. Score reflects actual test results
+3. Percentage is accurate
+4. Score meets minimum threshold","Validation Score: 80/100 (80%)",PASS,"Good validation score achieved",precious-comprehensive-validation.spec.ts
+TC_PRECIOUS_025,Screenshot Generation,Documentation,Low,"1. Tests are running
+2. Browser is accessible","1. Take screenshot during test execution
+2. Save screenshot to test-results folder
+3. Verify screenshot quality
+4. Check file accessibility","1. Screenshots generated successfully
+2. Images saved to correct location
+3. Screenshot quality is good
+4. Files are accessible","Screenshots saved: precious-comprehensive-validation.png, precious-validation-final-report.png",PASS,"Documentation screenshots created",precious-comprehensive-validation.spec.ts

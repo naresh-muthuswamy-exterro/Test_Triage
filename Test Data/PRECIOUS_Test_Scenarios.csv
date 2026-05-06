@@ -1,0 +1,195 @@
+Scenario ID,Scenario Name,Description,Test Objective,Test Environment,Prerequisites,Test Data Required,Test Steps,Expected Results,Success Criteria,Risk Level,Execution Time,Automation Status,Related Test Cases
+TS_PRECIOUS_001,End-to-End Evidence Processing Validation,"Complete validation of PRECIOUS.EO1 evidence file from loading through analysis completion","Verify entire evidence processing workflow functions correctly","FTK Triage Web Application on Windows","1. FTK Triage server running
+2. PRECIOUS.EO1 file available
+3. Web browser accessible","PRECIOUS.EO1 evidence file, Test data JSON file","1. Verify evidence file exists
+2. Load FTK Triage application
+3. Navigate to evidence results
+4. Validate file processing completion
+5. Check data integrity
+6. Generate validation report","1. Evidence file successfully processed
+2. All file counts within expected ranges
+3. Data integrity maintained
+4. Processing completed without errors
+5. Results accessible through UI","Processing completion rate: 100%, Data accuracy: >95%, Performance: <30s navigation","High","15-20 minutes","Automated","TC_PRECIOUS_001, TC_PRECIOUS_002, TC_PRECIOUS_003, TC_PRECIOUS_004"
+TS_PRECIOUS_002,File Categorization and Counting Accuracy,"Validate accuracy of file categorization and counting across different file types","Ensure file categorization engine correctly identifies and counts different file types","FTK Triage Web Application","1. Evidence processing completed
+2. Category breakdown available
+3. API access functional","Expected file counts: Images(497), Videos(4), Documents(540), Archives(4)","1. Access evidence results
+2. Extract file counts for each category
+3. Compare actual vs expected counts
+4. Validate count accuracy within tolerance
+5. Check category consistency
+6. Verify total count matches sum","1. Total files: 1940 ± 5
+2. Images: 497 ± 2
+3. Videos: 4 ± 1
+4. Documents: 540 ± 3
+5. Archives: 4 ± 1
+6. Categories sum to total","Count accuracy: >90%, Category consistency: 100%, No missing files","Medium","10-15 minutes","Automated","TC_PRECIOUS_004, TC_PRECIOUS_005, TC_PRECIOUS_006, TC_PRECIOUS_007, TC_PRECIOUS_008"
+TS_PRECIOUS_003,Performance and Scalability Validation,"Test application performance under evidence processing load and validate response times","Ensure application maintains acceptable performance during evidence analysis","FTK Triage Web Application","1. Clean browser state
+2. Stable network connection
+3. System resources available","Performance thresholds: Page load <5s, Navigation <10s, API <2s","1. Measure page load time
+2. Test navigation performance
+3. Validate API response times
+4. Check memory usage
+5. Monitor CPU utilization
+6. Test concurrent operations","1. Page load: <5000ms
+2. Navigation: <10000ms
+3. API response: <2000ms
+4. Memory usage stable
+5. No performance degradation
+6. Responsive user interface","All performance metrics within thresholds, No timeouts, Stable operation","Medium","5-10 minutes","Automated","TC_PRECIOUS_011, TC_PRECIOUS_012, TC_PRECIOUS_013"
+TS_PRECIOUS_004,Data Integrity and Consistency Validation,"Verify data integrity across different access methods and validate consistency","Ensure data remains consistent across UI, API, and different views","FTK Triage Web Application","1. Evidence processing completed
+2. Multiple data access points available
+3. API endpoints accessible","Evidence data from multiple sources","1. Retrieve data via UI interface
+2. Fetch same data via API calls
+3. Compare data consistency
+4. Validate calculated fields
+5. Check data relationships
+6. Verify no data corruption","1. UI and API data match
+2. Calculated fields accurate
+3. No data inconsistencies
+4. Relationships maintained
+5. No corruption detected
+6. Data integrity score: 100%","Data consistency: 100%, No calculation errors, All relationships valid","High","8-12 minutes","Automated","TC_PRECIOUS_014, TC_PRECIOUS_022"
+TS_PRECIOUS_005,User Interface Functionality Validation,"Test all UI components and user interaction capabilities","Verify UI provides complete functionality for evidence analysis","FTK Triage Web Application","1. Application loaded successfully
+2. Evidence results accessible
+3. UI components rendered","UI test data and interaction scenarios","1. Test navigation elements
+2. Validate filter functionality
+3. Check search capabilities
+4. Test export options
+5. Verify responsive design
+6. Validate accessibility","1. All navigation works
+2. Filters function correctly
+3. Search returns results
+4. Export options available
+5. UI responsive on different screens
+6. Accessibility standards met","UI functionality: >80%, No broken links, All features accessible","Medium","12-18 minutes","Automated","TC_PRECIOUS_015, TC_PRECIOUS_016, TC_PRECIOUS_017, TC_PRECIOUS_021"
+TS_PRECIOUS_006,File Preview and Metadata Validation,"Test file preview functionality and metadata extraction accuracy","Ensure file previews load correctly and metadata is accurately extracted","FTK Triage Web Application","1. Evidence contains various file types
+2. Preview system functional
+3. Metadata extraction enabled","Sample files: images, documents, videos, archives","1. Test image file previews
+2. Validate document previews
+3. Check video file handling
+4. Test archive file display
+5. Verify metadata extraction
+6. Validate preview performance","1. Image previews load correctly
+2. Document content visible
+3. Video thumbnails generated
+4. Archive contents listed
+5. Metadata accurately extracted
+6. Preview load time <8s","Preview success rate: >90%, Metadata accuracy: >95%, Load time acceptable","Low","10-15 minutes","Automated","TC_PRECIOUS_018, TC_PRECIOUS_019, TC_PRECIOUS_020"
+TS_PRECIOUS_007,Folder Structure and Hierarchy Validation,"Validate folder structure detection and hierarchy navigation","Ensure folder organization is correctly identified and navigable","FTK Triage Web Application","1. Evidence contains folder structure
+2. Folder analysis completed
+3. Navigation system functional","Folder hierarchy data and expected structure","1. Validate total folder count
+2. Check folder hierarchy accuracy
+3. Test folder navigation
+4. Verify file distribution
+5. Validate folder metadata
+6. Test drill-down functionality","1. Folder count: 13 folders detected
+2. Hierarchy accurately represented
+3. Navigation responsive
+4. File distribution correct
+5. Metadata complete
+6. Drill-down functional","Folder detection: 100%, Navigation success: >95%, Hierarchy accuracy: 100%","Medium","8-12 minutes","Automated","TC_PRECIOUS_009, TC_PRECIOUS_010, TC_PRECIOUS_021"
+TS_PRECIOUS_008,Data-Driven Test Execution,"Execute tests using external test data and validate against baselines","Ensure test framework can use external data sources for validation","FTK Triage Web Application + Test Framework","1. Test data file available
+2. JSON parsing functional
+3. Test framework operational","preciousdata.json with expected values and test scenarios","1. Load test data from JSON
+2. Parse expected values
+3. Execute data-driven tests
+4. Compare actual vs expected
+5. Calculate validation scores
+6. Generate test reports","1. Test data loaded successfully
+2. All expected values parsed
+3. Tests executed against baselines
+4. Validation score calculated
+5. Detailed report generated
+6. Framework operational","Data loading: 100%, Test execution: >90%, Report generation: 100%","Low","15-20 minutes","Automated","TC_PRECIOUS_023, TC_PRECIOUS_024"
+TS_PRECIOUS_009,Error Handling and Edge Cases,"Test application behavior with edge cases and error conditions","Verify application handles errors gracefully and provides appropriate feedback","FTK Triage Web Application","1. Application accessible
+2. Error simulation possible
+3. Edge case scenarios available","Error test cases and edge case data","1. Test with missing files
+2. Simulate network errors
+3. Test invalid file formats
+4. Check timeout handling
+5. Validate error messages
+6. Test recovery mechanisms","1. Graceful error handling
+2. Appropriate error messages
+3. No application crashes
+4. Recovery mechanisms work
+5. User feedback provided
+6. System remains stable","Error handling: 100%, No crashes, Clear error messages, Recovery success: >90%","High","10-15 minutes","Manual/Automated","TC_PRECIOUS_002, TC_PRECIOUS_003"
+TS_PRECIOUS_010,Regression Testing Suite,"Execute comprehensive regression tests to ensure no functionality degradation","Verify all previously working functionality continues to work after changes","FTK Triage Web Application","1. Baseline functionality established
+2. Previous test results available
+3. Regression test suite ready","Historical test data and baseline results","1. Execute core functionality tests
+2. Compare with baseline results
+3. Identify any regressions
+4. Validate performance consistency
+5. Check data accuracy
+6. Generate regression report","1. No functionality regressions
+2. Performance maintained
+3. Data accuracy preserved
+4. All tests pass at baseline level
+5. No new defects introduced
+6. Regression score: 100%","Regression detection: 100%, Performance maintained: >95%, No critical failures","High","25-30 minutes","Automated","All TC_PRECIOUS test cases"
+TS_PRECIOUS_011,Security and Access Validation,"Test security measures and access controls for evidence data","Ensure evidence data is properly secured and access is controlled","FTK Triage Web Application","1. Security measures enabled
+2. Access controls configured
+3. Authentication functional","Security test scenarios and access control data","1. Test authentication requirements
+2. Validate access permissions
+3. Check data encryption
+4. Test session management
+5. Verify audit logging
+6. Validate secure transmission","1. Authentication required
+2. Proper access controls
+3. Data encrypted at rest/transit
+4. Sessions managed securely
+5. Audit trail maintained
+6. No unauthorized access","Security compliance: 100%, No vulnerabilities, Access control: 100%","High","15-20 minutes","Manual/Automated","TC_PRECIOUS_002, TC_PRECIOUS_014"
+TS_PRECIOUS_012,Cross-Browser Compatibility,"Test application functionality across different web browsers","Ensure consistent functionality across supported browsers","Multiple Web Browsers (Chrome, Firefox, Edge)","1. Multiple browsers available
+2. Application accessible
+3. Test scenarios prepared","Browser compatibility test matrix","1. Test in Chrome browser
+2. Test in Firefox browser
+3. Test in Edge browser
+4. Compare functionality
+5. Validate UI consistency
+6. Check performance differences","1. Consistent functionality across browsers
+2. UI renders correctly
+3. Performance acceptable
+4. No browser-specific issues
+5. Feature parity maintained
+6. Compatibility score: >95%","Browser compatibility: >95%, No critical browser issues, UI consistency: 100%","Medium","20-25 minutes","Automated","TC_PRECIOUS_002, TC_PRECIOUS_011"
+TS_PRECIOUS_013,Documentation and Reporting Validation,"Validate test documentation and reporting capabilities","Ensure comprehensive documentation and reporting of test results","Test Framework + FTK Triage","1. Test execution completed
+2. Reporting system functional
+3. Documentation templates available","Test results data and reporting templates","1. Generate test execution reports
+2. Create screenshot documentation
+3. Validate report accuracy
+4. Check report completeness
+5. Test report accessibility
+6. Verify documentation quality","1. Comprehensive test reports generated
+2. Screenshots captured correctly
+3. Reports accurate and complete
+4. Documentation accessible
+5. Quality standards met
+6. Reporting system functional","Report generation: 100%, Documentation quality: >95%, Accessibility: 100%","Low","5-10 minutes","Automated","TC_PRECIOUS_025"
+TS_PRECIOUS_014,Load and Stress Testing,"Test application behavior under high load and stress conditions","Verify application stability and performance under load","FTK Triage Web Application + Load Testing Tools","1. Load testing tools available
+2. Test environment prepared
+3. Baseline performance established","Load test scenarios and performance benchmarks","1. Execute normal load tests
+2. Perform stress testing
+3. Test concurrent user scenarios
+4. Monitor system resources
+5. Validate performance degradation
+6. Test recovery capabilities","1. Handles normal load effectively
+2. Graceful degradation under stress
+3. Concurrent users supported
+4. System resources managed
+5. Performance within limits
+6. Recovery successful","Load handling: >90%, No system failures, Performance degradation: <20%","High","30-45 minutes","Automated","TC_PRECIOUS_011, TC_PRECIOUS_012, TC_PRECIOUS_013"
+TS_PRECIOUS_015,Integration Testing Suite,"Test integration between different system components","Verify all system components work together correctly","FTK Triage Complete System","1. All system components available
+2. Integration points identified
+3. Test scenarios prepared","Integration test data and component specifications","1. Test UI-API integration
+2. Validate database connectivity
+3. Check file system integration
+4. Test external tool integration
+5. Verify data flow
+6. Validate end-to-end processes","1. UI-API integration seamless
+2. Database operations successful
+3. File system access functional
+4. External tools integrated
+5. Data flows correctly
+6. End-to-end processes work","Integration success: 100%, No component failures, Data flow: 100%","High","20-30 minutes","Automated","Multiple TC_PRECIOUS test cases"

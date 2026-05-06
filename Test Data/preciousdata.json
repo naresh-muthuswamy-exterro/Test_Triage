@@ -1,0 +1,376 @@
+{
+  "testMetadata": {
+    "testName": "PRECIOUS Evidence Validation Test Data",
+    "version": "1.0.0",
+    "createdDate": "2026-05-05T10:45:00.000Z",
+    "description": "Test data for validating PRECIOUS.EO1 evidence file processing, including expected counts and preview content for different file types",
+    "evidenceFile": "PRECIOUS.EO1",
+    "testEnvironment": "FTK Triage Web Application"
+  },
+  "expectedCounts": {
+    "totalFiles": 1940,
+    "images": 497,
+    "videos": 4,
+    "documents": 540,
+    "archives": 4,
+    "uncategorized": 895,
+    "folders": 13
+  },
+  "fileTypeValidation": {
+    "images": {
+      "count": 497,
+      "expectedExtensions": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp"],
+      "sampleFiles": [
+        {
+          "filename": "evidence_photo_001.jpg",
+          "size": "2.4 MB",
+          "dimensions": "1920x1080",
+          "preview": {
+            "type": "image",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "camera": "Canon EOS 5D Mark IV",
+              "dateTime": "2024-03-15 14:30:22",
+              "gpsLocation": "37.7749,-122.4194",
+              "exifData": {
+                "iso": "400",
+                "aperture": "f/2.8",
+                "shutterSpeed": "1/125"
+              }
+            },
+            "content": "Digital photograph showing interior of office space with computer equipment visible on desk"
+          }
+        },
+        {
+          "filename": "screenshot_desktop.png",
+          "size": "1.8 MB",
+          "dimensions": "1366x768",
+          "preview": {
+            "type": "image",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "application": "Windows Screenshot Tool",
+              "dateTime": "2024-03-20 09:15:33"
+            },
+            "content": "Desktop screenshot showing multiple application windows and file browser open"
+          }
+        },
+        {
+          "filename": "document_scan.tiff",
+          "size": "5.2 MB",
+          "dimensions": "2550x3300",
+          "preview": {
+            "type": "image",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "scanner": "HP ScanJet Pro 2500",
+              "dateTime": "2024-03-18 16:45:12",
+              "resolution": "300 DPI"
+            },
+            "content": "Scanned document containing handwritten notes and signatures"
+          }
+        }
+      ]
+    },
+    "videos": {
+      "count": 4,
+      "expectedExtensions": [".mp4", ".avi", ".mov", ".wmv", ".mkv"],
+      "sampleFiles": [
+        {
+          "filename": "security_footage_001.mp4",
+          "size": "45.7 MB",
+          "duration": "00:03:24",
+          "resolution": "1280x720",
+          "preview": {
+            "type": "video",
+            "thumbnailAvailable": true,
+            "frameCount": 4896,
+            "metadata": {
+              "codec": "H.264",
+              "frameRate": "24 fps",
+              "dateTime": "2024-03-15 18:22:10",
+              "camera": "Security Camera #3"
+            },
+            "content": "Security camera footage showing entrance area with timestamp overlay"
+          }
+        },
+        {
+          "filename": "presentation_recording.mov",
+          "size": "128.3 MB",
+          "duration": "00:12:45",
+          "resolution": "1920x1080",
+          "preview": {
+            "type": "video",
+            "thumbnailAvailable": true,
+            "frameCount": 18360,
+            "metadata": {
+              "codec": "QuickTime",
+              "frameRate": "30 fps",
+              "dateTime": "2024-03-22 14:30:00",
+              "application": "Screen Recording Software"
+            },
+            "content": "Screen recording of presentation with audio narration and slide transitions"
+          }
+        }
+      ]
+    },
+    "documents": {
+      "count": 540,
+      "expectedExtensions": [".pdf", ".doc", ".docx", ".txt", ".rtf", ".xls", ".xlsx", ".ppt", ".pptx"],
+      "sampleFiles": [
+        {
+          "filename": "financial_report_2024.pdf",
+          "size": "2.1 MB",
+          "pages": 24,
+          "preview": {
+            "type": "document",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "author": "John Smith",
+              "createdDate": "2024-03-10 10:30:00",
+              "modifiedDate": "2024-03-12 15:45:22",
+              "application": "Adobe Acrobat Pro",
+              "encrypted": false
+            },
+            "content": "Annual financial report containing revenue analysis, expense breakdowns, and profit projections for fiscal year 2024"
+          }
+        },
+        {
+          "filename": "meeting_notes.docx",
+          "size": "156 KB",
+          "pages": 3,
+          "preview": {
+            "type": "document",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "author": "Sarah Johnson",
+              "createdDate": "2024-03-18 09:15:30",
+              "modifiedDate": "2024-03-18 11:22:15",
+              "application": "Microsoft Word 2019",
+              "wordCount": 1247
+            },
+            "content": "Meeting minutes from quarterly review session including action items, decisions made, and follow-up tasks assigned to team members"
+          }
+        },
+        {
+          "filename": "system_log.txt",
+          "size": "89 KB",
+          "lines": 2156,
+          "preview": {
+            "type": "text",
+            "thumbnailAvailable": false,
+            "metadata": {
+              "encoding": "UTF-8",
+              "createdDate": "2024-03-20 00:00:01",
+              "modifiedDate": "2024-03-20 23:59:58",
+              "application": "System Logger"
+            },
+            "content": "System log file containing timestamped entries for user logins, file access events, and system operations throughout the day"
+          }
+        },
+        {
+          "filename": "budget_spreadsheet.xlsx",
+          "size": "445 KB",
+          "sheets": 5,
+          "preview": {
+            "type": "spreadsheet",
+            "thumbnailAvailable": true,
+            "metadata": {
+              "author": "Finance Team",
+              "createdDate": "2024-03-05 14:20:00",
+              "modifiedDate": "2024-03-19 16:30:45",
+              "application": "Microsoft Excel 2019",
+              "cellCount": 2847
+            },
+            "content": "Departmental budget spreadsheet with multiple worksheets containing expense categories, monthly allocations, and variance analysis"
+          }
+        }
+      ]
+    },
+    "archives": {
+      "count": 4,
+      "expectedExtensions": [".zip", ".rar", ".7z", ".tar", ".gz"],
+      "sampleFiles": [
+        {
+          "filename": "project_backup.zip",
+          "size": "15.7 MB",
+          "compressedSize": "12.3 MB",
+          "compressionRatio": "78%",
+          "preview": {
+            "type": "archive",
+            "thumbnailAvailable": false,
+            "fileCount": 127,
+            "metadata": {
+              "createdDate": "2024-03-16 17:30:00",
+              "application": "WinRAR 6.0",
+              "encrypted": false
+            },
+            "content": "Compressed archive containing project files including source code, documentation, and configuration files",
+            "contents": [
+              "src/main.py",
+              "docs/readme.txt",
+              "config/settings.json",
+              "tests/unit_tests.py",
+              "assets/images/logo.png"
+            ]
+          }
+        },
+        {
+          "filename": "email_attachments.7z",
+          "size": "8.9 MB",
+          "compressedSize": "6.2 MB",
+          "compressionRatio": "70%",
+          "preview": {
+            "type": "archive",
+            "thumbnailAvailable": false,
+            "fileCount": 23,
+            "metadata": {
+              "createdDate": "2024-03-21 11:45:30",
+              "application": "7-Zip 21.07",
+              "encrypted": true
+            },
+            "content": "Password-protected archive containing email attachments and related documents",
+            "contents": [
+              "contract_draft.pdf",
+              "invoice_march.xlsx",
+              "presentation_slides.pptx",
+              "technical_specs.docx"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "folderStructure": {
+    "totalFolders": 13,
+    "topFolders": [
+      {
+        "path": "C:\\Users\\Evidence\\Documents",
+        "fileCount": 587651,
+        "description": "Main documents folder containing user files and application data"
+      },
+      {
+        "path": "C:\\Users\\Evidence\\Pictures",
+        "fileCount": 568929,
+        "description": "User pictures directory with personal and work-related images"
+      },
+      {
+        "path": "D:\\Projects\\Current",
+        "fileCount": 206416,
+        "description": "Active project files and development resources"
+      },
+      {
+        "path": "D:\\Backup\\Archive",
+        "fileCount": 205742,
+        "description": "Archived backup files and historical data"
+      },
+      {
+        "path": "PRECIOUS\\Evidence\\Case_Files",
+        "fileCount": 1940,
+        "description": "Primary evidence folder containing case-related files"
+      }
+    ]
+  },
+  "validationCriteria": {
+    "fileCountTolerance": 5,
+    "previewLoadTimeout": 30000,
+    "thumbnailGenerationTimeout": 15000,
+    "metadataExtractionTimeout": 10000,
+    "requiredPreviewFields": [
+      "type",
+      "content",
+      "metadata"
+    ],
+    "performanceThresholds": {
+      "pageLoadTime": 5000,
+      "navigationTime": 10000,
+      "apiResponseTime": 2000,
+      "previewLoadTime": 8000
+    }
+  },
+  "testScenarios": [
+    {
+      "name": "File Count Validation",
+      "description": "Verify that the actual file counts match expected counts within tolerance",
+      "expectedResults": {
+        "totalFiles": "1940 ± 5",
+        "images": "497 ± 2",
+        "videos": "4 ± 1",
+        "documents": "540 ± 3",
+        "archives": "4 ± 1"
+      }
+    },
+    {
+      "name": "Preview Content Validation",
+      "description": "Verify that file previews load correctly and display expected content",
+      "testFiles": [
+        "evidence_photo_001.jpg",
+        "financial_report_2024.pdf",
+        "security_footage_001.mp4",
+        "project_backup.zip"
+      ]
+    },
+    {
+      "name": "Metadata Extraction Validation",
+      "description": "Verify that file metadata is correctly extracted and displayed",
+      "requiredMetadata": [
+        "fileSize",
+        "createdDate",
+        "modifiedDate",
+        "fileType",
+        "application"
+      ]
+    },
+    {
+      "name": "Search and Filter Validation",
+      "description": "Verify that search and filtering functionality works correctly",
+      "testQueries": [
+        "*.jpg",
+        "financial",
+        "2024-03-15",
+        "size:>1MB"
+      ]
+    },
+    {
+      "name": "Export Functionality Validation",
+      "description": "Verify that evidence data can be exported in various formats",
+      "exportFormats": [
+        "CSV",
+        "PDF Report",
+        "JSON",
+        "XML"
+      ]
+    }
+  ],
+  "expectedErrors": {
+    "corruptedFiles": [
+      {
+        "filename": "damaged_image.jpg",
+        "error": "File header corrupted",
+        "expectedBehavior": "Display error message and skip file"
+      }
+    ],
+    "encryptedFiles": [
+      {
+        "filename": "protected_document.pdf",
+        "error": "Password protected",
+        "expectedBehavior": "Prompt for password or mark as encrypted"
+      }
+    ],
+    "unsupportedFormats": [
+      {
+        "filename": "proprietary_file.xyz",
+        "error": "Unsupported file format",
+        "expectedBehavior": "Display as binary or unknown file type"
+      }
+    ]
+  },
+  "performanceBaseline": {
+    "triageProcessingTime": "00:15:30",
+    "indexingTime": "00:08:45",
+    "previewGenerationTime": "00:12:20",
+    "searchResponseTime": "< 2 seconds",
+    "filterApplicationTime": "< 1 second",
+    "exportGenerationTime": "00:03:15"
+  }
+}

@@ -1,0 +1,198 @@
+Test Scenario ID,Test Scenario Name,Test Case ID,Test Case Name,Test Objective,Preconditions,Test Steps,Expected Result,Actual Result,Status,Priority,Test Type,Execution Date,Executed By,Defect ID,Comments,Environment,Test Data,Automation Status,Playwright Script Validation
+TS001,PRECIOUS.EO1 Evidence File Validation,TC001,Verify Evidence File Exists,Validate that the PRECIOUS.EO1 evidence file exists and is accessible,"1. FTK Triage application is installed
+2. Datasets folder exists at correct path
+3. Test environment is set up","1. Navigate to PlaywrightTest/Datasets/ folder
+2. Check for PRECIOUS.EO1 file existence using fs.statSync()
+3. Verify file size is greater than 0 bytes
+4. Check file modification date is valid
+5. Validate file read permissions","✓ Evidence file exists at expected location
+✓ File size: [Display actual size in MB/GB]
+✓ Modified date: [Display ISO timestamp]
+✓ File is readable and accessible
+✓ Console shows: 'Evidence file found: PRECIOUS.EO1'",,Not Executed,High,Functional,,,,,Local Test Environment,EVIDENCE_PATH: Datasets/PRECIOUS.EO1,Automated,precious-eo1-web-validation.spec.ts - checkEvidenceFile() function in 'verify evidence file and application access' test
+TS001,PRECIOUS.EO1 Evidence File Validation,TC002,Verify File Format and Integrity,Ensure the evidence file has correct format and is not corrupted,"1. PRECIOUS.EO1 file exists
+2. File has proper .EO1 extension","1. Check file extension matches '.EO1' pattern
+2. Validate file header contains E01 signature
+3. Verify file size indicates valid forensic image (>100MB typically)
+4. Check file is not corrupted or truncated","✓ File extension is .EO1
+✓ File header contains valid E01 signature
+✓ File size indicates complete forensic image
+✓ File integrity check passes
+✓ No corruption detected",,Not Executed,High,Functional,,,,,Local Test Environment,Valid E01 forensic image file,Manual Verification
+TS002,Web Application Access and Navigation,TC003,Verify Application Launch,Validate that the FTK Triage web application launches successfully,"1. FTK Triage web service is running
+2. Port 8000 is available
+3. Network connectivity is working","1. Navigate to BASE_URL: http://127.0.0.1:8000
+2. Wait for page to load completely (max 30 seconds)
+3. Check page title contains forensic-related keywords
+4. Verify no console errors during page load
+5. Check page responds to user interactions","✓ Application loads within 30 seconds
+✓ Page title contains 'FTK' or 'Triage' or 'Forensic'
+✓ No JavaScript console errors
+✓ Page is interactive and responsive
+✓ Console shows: 'Navigated to: http://127.0.0.1:8000'",,Not Executed,High,Functional,,,,,Local Test Environment,BASE_URL: http://127.0.0.1:8000,Automated
+TS002,Web Application Access and Navigation,TC004,Verify Navigation Interface,Ensure main navigation elements are present and functional,"1. Web application has loaded successfully
+2. Page rendering is complete","1. Search for main navigation using selectors: [data-testid='main-nav'], nav, .navbar, .header
+2. Verify navigation interface is visible
+3. Check for triage interface components
+4. Validate UI elements are clickable and responsive","✓ Navigation interface found using one of the selectors
+✓ Navigation elements are visible
+✓ Triage interface components are present
+✓ UI elements respond to hover/click events
+✓ Console shows: 'Navigation interface found: [selector]'",,Not Executed,Medium,UI/UX,,,,,Local Test Environment,Navigation selectors array,Automated
+TS003,Evidence File Selection Process,TC005,Locate File Input Element,Find and validate the file input element for evidence selection,"1. Web application navigation is working
+2. Main interface is loaded","1. Search for file input using selectors: input[type='file'], [data-testid='file-input'], input[accept*='.E01']
+2. If not found, look for browse buttons: [data-testid='browse-button'], button:has-text('Browse')
+3. Verify file input accepts .EO1 files
+4. Check input element is enabled and accessible","✓ File input element located successfully
+✓ Input accepts .EO1 file format
+✓ Element is enabled and accessible
+✓ Browse functionality works if applicable
+✓ Console shows: 'File input found: [selector]'",,Not Executed,High,Functional,,,,,Local Test Environment,File input selectors array,Automated
+TS003,Evidence File Selection Process,TC006,Select Evidence File,Successfully select the PRECIOUS.EO1 evidence file,"1. File input element is available
+2. PRECIOUS.EO1 file exists at correct path","1. Click file input or browse button if needed
+2. Use setInputFiles() to select EVIDENCE_PATH
+3. Wait 2 seconds for file processing
+4. Verify file selection is confirmed in UI
+5. Check for any error messages","✓ File selection completes without errors
+✓ Selected file name appears in UI
+✓ No error messages displayed
+✓ File path is correctly set
+✓ Console shows: 'Evidence file selected: PRECIOUS.EO1'",,Not Executed,High,Functional,,,,,Local Test Environment,EVIDENCE_PATH: full path to PRECIOUS.EO1,Automated
+TS004,Triage Process Initiation,TC007,Locate and Verify Triage Button,Find the triage button and verify it's ready for use,"1. Evidence file has been selected
+2. UI has updated to reflect file selection","1. Search for triage button using selectors: [data-testid='triage-button'], button:has-text('Triage'), .triage-btn
+2. Verify button is visible on the interface
+3. Check button is enabled after file selection
+4. Validate button text/label is appropriate","✓ Triage button found using selectors
+✓ Button is visible and properly styled
+✓ Button is enabled (not disabled)
+✓ Button text indicates triage action
+✓ Console shows: 'Triage button found: [selector]'",,Not Executed,High,Functional,,,,,Local Test Environment,Triage button selectors array,Automated
+TS004,Triage Process Initiation,TC008,Start Triage Process,Initiate the triage process for the evidence file,"1. Triage button is available and enabled
+2. Evidence file is properly selected","1. Click the triage button
+2. Verify triage process starts immediately
+3. Check for progress indicators within 60 seconds
+4. Monitor for any error messages
+5. Confirm triage initiation is successful","✓ Triage button click executes successfully
+✓ Triage process initiates without errors
+✓ Progress indicators appear within 60 seconds
+✓ No error messages during startup
+✓ Console shows: 'Triage button clicked - starting analysis...'",,Not Executed,Critical,Functional,,,,,Local Test Environment,N/A,Automated
+TS005,Triage Progress Monitoring,TC009,Monitor Triage Progress,Track the progress of evidence analysis during triage,"1. Triage process has been initiated
+2. Progress indicators are visible","1. Wait for progress elements: [data-testid='triage-progress'], .progress-bar
+2. Monitor progress bar updates and status messages
+3. Check for incremental progress percentage changes
+4. Verify processing stages are indicated
+5. Monitor for up to 30 minutes (TRIAGE_TIMEOUT)","✓ Progress indicators visible within 60 seconds
+✓ Progress bar shows incremental updates
+✓ Status messages indicate processing stages
+✓ Progress percentage increases over time
+✓ Console shows: 'Triage progress detected'",,Not Executed,High,Functional,,,,,Local Test Environment,TRIAGE_TIMEOUT: 1800000ms (30 min),Automated
+TS005,Triage Progress Monitoring,TC010,Validate Progress Completion Detection,Ensure the system correctly detects when triage is complete,"1. Triage process is running
+2. Progress monitoring is active","1. Monitor for completion indicators: text contains 'complete', 'done', 'finished'
+2. Check for 100% progress status
+3. Verify completion messages are displayed
+4. Validate final status updates
+5. Ensure waitForFunction() detects completion","✓ Completion indicators detected automatically
+✓ Progress reaches 100%
+✓ Completion messages clearly displayed
+✓ Final status shows completion state
+✓ Console shows: 'Triage completed successfully'",,Not Executed,Critical,Functional,,,,,Local Test Environment,Progress completion detection logic,Automated
+TS006,Triage Results Validation,TC011,Locate Results Section,Find and access the triage results interface,"1. Triage process has completed successfully
+2. Completion has been detected","1. Search for results sections: [data-testid='triage-results'], .results-section, #results
+2. Verify results interface is visible and accessible
+3. Check for analysis data display areas
+4. Validate results section contains relevant information","✓ Results section found using selectors
+✓ Results interface is visible and accessible
+✓ Analysis data display areas are present
+✓ Results section contains triage information
+✓ Results are ready for validation",,Not Executed,High,Functional,,,,,Local Test Environment,Results section selectors array,Automated
+TS006,Triage Results Validation,TC012,Validate Evidence Analysis Data,Review and validate the forensic analysis results,"1. Triage results are available
+2. Results section is accessible","1. Review triage summary information for completeness
+2. Check evidence metadata (file size, type, timestamps)
+3. Verify analysis statistics (files found, data processed)
+4. Validate forensic findings are properly categorized
+5. Check for any analysis warnings or errors","✓ Triage summary contains comprehensive data
+✓ Evidence metadata is accurate and complete
+✓ Analysis statistics are reasonable and valid
+✓ Forensic findings are properly categorized
+✓ No critical analysis errors reported",,Not Executed,Critical,Functional,,,,,Local Test Environment,Expected forensic analysis data,Manual Review
+TS007,Error Handling and Edge Cases,TC013,Handle Missing Evidence File,Test system behavior when no evidence file is provided,"1. Application is loaded and ready
+2. No evidence file has been selected","1. Attempt to click triage button without selecting file
+2. Verify appropriate error handling occurs
+3. Check error message clarity and helpfulness
+4. Validate user can recover and retry
+5. Ensure application doesn't crash or hang","✓ Appropriate error message displayed
+✓ Error prevents invalid triage attempt
+✓ Error message clearly indicates missing file
+✓ User can recover and select file
+✓ Application remains stable and responsive",,Not Executed,Medium,Negative Testing,,,,,Local Test Environment,No evidence file,Automated
+TS007,Error Handling and Edge Cases,TC014,Handle Invalid File Format,Test system response to non-EO1 file formats,"1. Application is ready for file selection
+2. Invalid file format is available for testing","1. Select a non-EO1 file (e.g., .txt, .jpg, .pdf)
+2. Attempt to start triage process
+3. Verify file format validation occurs
+4. Check error messaging is clear and specific
+5. Ensure user is guided to select correct format","✓ File format validation prevents invalid files
+✓ Invalid format is rejected appropriately
+✓ Clear error message about required file format
+✓ User guidance provided for correct format
+✓ System maintains stability during validation",,Not Executed,Medium,Negative Testing,,,,,Local Test Environment,Invalid file formats (.txt .jpg .pdf),Automated
+TS008,Performance and Timeout Validation,TC015,Validate Triage Timeout Handling,Ensure proper handling of triage timeout scenarios,"1. Large evidence file available for testing
+2. Timeout configuration is set to 30 minutes","1. Monitor triage duration for large files
+2. Verify timeout configuration (TRIAGE_TIMEOUT: 1800000ms)
+3. Test timeout behavior if processing exceeds limit
+4. Validate timeout error handling and messaging
+5. Check system recovery after timeout","✓ Triage completes within reasonable time
+✓ Timeout configuration properly implemented
+✓ Graceful handling if timeout is exceeded
+✓ Clear messaging about timeout issues
+✓ System recovers properly after timeout",,Not Executed,Medium,Performance,,,,,Local Test Environment,Large evidence file for timeout testing,Automated
+TS008,Performance and Timeout Validation,TC016,Validate Application Responsiveness,Monitor UI and system performance during triage,"1. Triage process is running
+2. Performance monitoring tools available","1. Monitor UI responsiveness during processing
+2. Check browser memory usage and CPU utilization
+3. Verify application performance metrics
+4. Test concurrent user interactions
+5. Validate system resource management","✓ UI remains responsive during processing
+✓ Memory usage stays within acceptable limits
+✓ CPU utilization is reasonable
+✓ Concurrent operations handled properly
+✓ System resources managed efficiently",,Not Executed,Low,Performance,,,,,Local Test Environment,Performance monitoring tools,Manual Monitoring
+TS009,Cross-Browser Compatibility,TC017,Validate Chrome Browser Support,Ensure full functionality in Chrome browser,"1. Chrome browser is installed and updated
+2. Test environment supports Chrome","1. Execute all test cases in Chrome browser
+2. Verify UI rendering and functionality
+3. Check for browser-specific JavaScript issues
+4. Validate performance meets expectations
+5. Test all interactive elements work correctly","✓ All test cases pass in Chrome
+✓ UI renders correctly and consistently
+✓ No browser-specific functionality issues
+✓ Performance meets or exceeds expectations
+✓ All interactive elements function properly",,Not Executed,Medium,Compatibility,,,,,Chrome Browser Environment,Chrome browser latest version,Automated
+TS009,Cross-Browser Compatibility,TC018,Validate Firefox Browser Support,Ensure full functionality in Firefox browser,"1. Firefox browser is installed and updated
+2. Test environment supports Firefox","1. Execute all test cases in Firefox browser
+2. Verify UI rendering and functionality
+3. Check for browser-specific JavaScript issues
+4. Validate performance meets expectations
+5. Test all interactive elements work correctly","✓ All test cases pass in Firefox
+✓ UI renders correctly and consistently
+✓ No browser-specific functionality issues
+✓ Performance meets or exceeds expectations
+✓ All interactive elements function properly",,Not Executed,Medium,Compatibility,,,,,Firefox Browser Environment,Firefox browser latest version,Automated
+TS010,Security and Data Validation,TC019,Validate File Path Security,Ensure secure handling of file paths and uploads,"1. Security testing tools are available
+2. Various file path inputs prepared","1. Test file path handling for security vulnerabilities
+2. Verify no path traversal vulnerabilities exist
+3. Validate proper file access permissions
+4. Check for secure file upload mechanisms
+5. Test with malicious file path inputs","✓ File paths handled securely
+✓ No path traversal vulnerabilities detected
+✓ Proper file access permissions enforced
+✓ Secure file upload/processing implemented
+✓ Malicious inputs properly sanitized",,Not Executed,Low,Security,,,,,Secure Test Environment,Various file path test inputs,Manual Security Testing
+TS010,Security and Data Validation,TC020,Validate Evidence Data Integrity,Ensure forensic evidence integrity is maintained,"1. Original evidence file with known hash
+2. Hash validation tools available","1. Compare input evidence with processed data
+2. Verify no data corruption during processing
+3. Check hash validation if implemented
+4. Validate forensic chain of custody preservation
+5. Ensure evidence authenticity is maintained","✓ Evidence data integrity maintained throughout
+✓ No corruption detected during processing
+✓ Hash validation passes (if implemented)
+✓ Chain of custody properly preserved
+✓ Evidence authenticity verified and maintained",,Not Executed,High,Security,,,,,Forensic Test Environment,Evidence file with known hash values,Manual Verification

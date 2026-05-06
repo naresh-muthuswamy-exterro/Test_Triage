@@ -1,0 +1,199 @@
+Test Scenario ID,Test Scenario Name,Test Case ID,Test Case Name,Test Objective,Preconditions,Test Steps,Expected Result,Actual Result,Status,Priority,Test Type,Execution Date,Executed By,Defect ID,Comments,Environment,Test Data,Automation Status,Playwright Script Validation
+TS001,AD1 Evidence File/Folder Validation,TC001,Verify AD1 Evidence Exists,Validate that the AD1 evidence file or folder exists and is accessible,"1. FTK Triage application is installed
+2. Datasets folder exists at correct path
+3. Test environment is set up","1. Navigate to PlaywrightTest/Datasets/ folder
+2. Check for AD1 file/folder existence using fs.statSync()
+3. Verify file/folder size is greater than 0 bytes
+4. Check modification date is valid
+5. Validate read permissions and accessibility","✓ AD1 evidence exists at expected location
+✓ File/folder size: [Display actual size in MB/GB]
+✓ Modified date: [Display ISO timestamp]
+✓ Evidence is readable and accessible
+✓ Console shows: 'Evidence folder/file found: AD1'",,Not Executed,High,Functional,,,,,Local Test Environment,EVIDENCE_PATH: Datasets/AD1,Automated,ad1-web-validation.spec.ts - checkEvidenceFile() function in 'verify AD1 evidence and application access' test
+TS001,AD1 Evidence File/Folder Validation,TC002,Verify AD1 Format and Structure,Ensure the AD1 evidence has correct format and structure,"1. AD1 evidence exists
+2. Evidence is accessible for analysis","1. Determine if evidence is file or directory
+2. Check for .ad1 file extension(s)
+3. Look for associated files (.adi .ads metadata)
+4. Verify all files have valid non-zero sizes
+5. Validate AD1 format compliance","✓ Evidence format correctly identified (file/directory)
+✓ .ad1 extension(s) validated
+✓ Associated metadata files detected if present
+✓ All files have valid sizes
+✓ AD1 format compliance confirmed",,Not Executed,High,Functional,,,,,Local Test Environment,Valid AD1 forensic evidence,Automated,ad1-web-validation.spec.ts - 'validate AD1 file format and integrity' test
+TS002,Web Application Access and Navigation,TC003,Verify Application Launch,Validate that the FTK Triage web application launches successfully,"1. FTK Triage web service is running
+2. Port 8000 is available
+3. Network connectivity is working","1. Navigate to BASE_URL: http://127.0.0.1:8000
+2. Wait for page to load completely (max 30 seconds)
+3. Check page title contains forensic-related keywords
+4. Verify no console errors during page load
+5. Check page responds to user interactions","✓ Application loads within 30 seconds
+✓ Page title contains 'FTK' or 'Triage' or 'Forensic'
+✓ No JavaScript console errors
+✓ Page is interactive and responsive
+✓ Console shows: 'Navigated to: http://127.0.0.1:8000'",,Not Executed,High,Functional,,,,,Local Test Environment,BASE_URL: http://127.0.0.1:8000,Automated,ad1-web-validation.spec.ts - beforeEach() and 'verify AD1 evidence and application access' test
+TS002,Web Application Access and Navigation,TC004,Verify Navigation Interface,Ensure main navigation elements are present and functional,"1. Web application has loaded successfully
+2. Page rendering is complete","1. Search for main navigation using selectors: [data-testid='main-nav'], nav, .navbar, .header
+2. Verify navigation interface is visible
+3. Check for triage interface components
+4. Validate UI elements are clickable and responsive","✓ Navigation interface found using one of the selectors
+✓ Navigation elements are visible
+✓ Triage interface components are present
+✓ UI elements respond to hover/click events
+✓ Console shows: 'Navigation interface found: [selector]'",,Not Executed,Medium,UI/UX,,,,,Local Test Environment,Navigation selectors array,Automated,ad1-web-validation.spec.ts - 'verify AD1 evidence and application access' test - navigation selectors validation
+TS003,AD1 Evidence Selection Process,TC005,Locate File Input Element,Find and validate the file input element for AD1 evidence selection,"1. Web application navigation is working
+2. Main interface is loaded","1. Search for file input using selectors: input[type='file'], [data-testid='file-input'], input[accept*='.AD1']
+2. If not found, look for browse buttons: [data-testid='browse-button'], button:has-text('Browse')
+3. Check for folder input support: input[webkitdirectory], input[directory]
+4. Verify input accepts .AD1 files","✓ File input element located successfully
+✓ Input accepts .AD1 file format
+✓ Element is enabled and accessible
+✓ Folder selection supported if applicable
+✓ Console shows: 'File input found: [selector]'",,Not Executed,High,Functional,,,,,Local Test Environment,File input selectors array,Automated,ad1-web-validation.spec.ts - 'select AD1 evidence and start triage' test - file input location logic
+TS003,AD1 Evidence Selection Process,TC006,Select AD1 Evidence,Successfully select the AD1 evidence file or folder,"1. File input element is available
+2. AD1 evidence exists at correct path","1. Determine if AD1 evidence is file or directory
+2. Use appropriate selection method (file/folder)
+3. Select AD1 evidence using setInputFiles() or folder selection
+4. Wait for file processing confirmation
+5. Verify selection is confirmed in UI","✓ Evidence type determined correctly (file/folder)
+✓ Appropriate selection method used
+✓ AD1 evidence selected without errors
+✓ Selection confirmed in UI
+✓ Console shows: 'AD1 evidence selected' or 'Selected first AD1 file'",,Not Executed,High,Functional,,,,,Local Test Environment,EVIDENCE_PATH: Datasets/AD1,Automated,ad1-web-validation.spec.ts - 'select AD1 evidence and start triage' test - file/folder selection logic
+TS004,Triage Process Initiation,TC007,Locate and Verify Triage Button,Find the triage button and verify it's ready for AD1 processing,"1. AD1 evidence has been selected
+2. UI has updated to reflect file selection","1. Search for triage button using selectors: [data-testid='triage-button'], button:has-text('Triage'), .triage-btn
+2. Verify button is visible on the interface
+3. Check button is enabled after AD1 file selection
+4. Validate button text/label is appropriate","✓ Triage button found using selectors
+✓ Button is visible and properly styled
+✓ Button is enabled (not disabled)
+✓ Button text indicates triage action
+✓ Console shows: 'Triage button found: [selector]'",,Not Executed,High,Functional,,,,,Local Test Environment,Triage button selectors array,Automated,ad1-web-validation.spec.ts - 'select AD1 evidence and start triage' test - triage button location and validation
+TS004,Triage Process Initiation,TC008,Start AD1 Triage Process,Initiate the triage process for the AD1 evidence,"1. Triage button is available and enabled
+2. AD1 evidence is properly selected","1. Click the triage button
+2. Verify AD1 triage process starts immediately
+3. Check for progress indicators within 60 seconds
+4. Monitor for any error messages
+5. Confirm triage initiation is successful","✓ Triage button click executes successfully
+✓ AD1 triage process initiates without errors
+✓ Progress indicators appear within 60 seconds
+✓ No error messages during startup
+✓ Console shows: 'Triage button clicked - starting AD1 analysis...'",,Not Executed,Critical,Functional,,,,,Local Test Environment,N/A,Automated,ad1-web-validation.spec.ts - 'select AD1 evidence and start triage' test - button click and waitForTriageCompletion() function
+TS005,AD1 Triage Progress Monitoring,TC009,Monitor AD1 Triage Progress,Track the progress of AD1 evidence analysis during triage,"1. AD1 triage process has been initiated
+2. Progress indicators are visible","1. Wait for progress elements: [data-testid='triage-progress'], .progress-bar
+2. Monitor progress bar updates and status messages
+3. Check for incremental progress percentage changes
+4. Verify AD1 processing stages are indicated
+5. Monitor for up to 30 minutes (TRIAGE_TIMEOUT)","✓ Progress indicators visible within 60 seconds
+✓ Progress bar shows incremental updates
+✓ Status messages indicate AD1 processing stages
+✓ Progress percentage increases over time
+✓ Console shows: 'Triage progress detected'",,Not Executed,High,Functional,,,,,Local Test Environment,TRIAGE_TIMEOUT: 1800000ms (30 min),Automated,ad1-web-validation.spec.ts - waitForTriageCompletion() function - progress monitoring logic
+TS005,AD1 Triage Progress Monitoring,TC010,Validate AD1 Progress Completion,Ensure the system correctly detects when AD1 triage is complete,"1. AD1 triage process is running
+2. Progress monitoring is active","1. Monitor for completion indicators: text contains 'complete', 'done', 'finished'
+2. Check for 100% progress status
+3. Verify completion messages are displayed
+4. Validate final status updates
+5. Ensure waitForFunction() detects completion","✓ Completion indicators detected automatically
+✓ Progress reaches 100%
+✓ Completion messages clearly displayed
+✓ Final status shows completion state
+✓ Console shows: 'Triage completed successfully'",,Not Executed,Critical,Functional,,,,,Local Test Environment,Progress completion detection logic,Automated,ad1-web-validation.spec.ts - waitForTriageCompletion() function - completion detection waitForFunction()
+TS006,AD1 Triage Results Validation,TC011,Locate AD1 Results Section,Find and access the AD1 triage results interface,"1. AD1 triage process has completed successfully
+2. Completion has been detected","1. Search for results sections: [data-testid='triage-results'], .results-section, #results
+2. Verify results interface is visible and accessible
+3. Check for analysis data display areas
+4. Validate results section contains AD1 information","✓ Results section found using selectors
+✓ Results interface is visible and accessible
+✓ Analysis data display areas are present
+✓ Results section contains AD1 triage information
+✓ Results are ready for validation",,Not Executed,High,Functional,,,,,Local Test Environment,Results section selectors array,Automated,ad1-web-validation.spec.ts - 'validate AD1 triage results and evidence analysis' test - results section location
+TS006,AD1 Triage Results Validation,TC012,Validate AD1 Analysis Data,Review and validate the AD1 forensic analysis results,"1. AD1 triage results are available
+2. Results section is accessible","1. Review AD1 triage summary information for completeness
+2. Check evidence metadata (file count, size, type, timestamps)
+3. Verify analysis statistics (files found, data processed)
+4. Validate forensic findings are properly categorized
+5. Check for any analysis warnings or errors","✓ AD1 triage summary contains comprehensive data
+✓ Evidence metadata is accurate and complete
+✓ Analysis statistics are reasonable and valid
+✓ Forensic findings are properly categorized
+✓ No critical analysis errors reported",,Not Executed,Critical,Functional,,,,,Local Test Environment,Expected AD1 analysis data,Manual Review,ad1-web-validation.spec.ts - 'validate AD1 triage results and evidence analysis' test - results validation and analysis data checks
+TS007,AD1 Error Handling and Edge Cases,TC013,Handle Missing AD1 Evidence,Test system behavior when no AD1 evidence is provided,"1. Application is loaded and ready
+2. No AD1 evidence has been selected","1. Attempt to click triage button without selecting AD1 file
+2. Verify appropriate error handling occurs
+3. Check error message clarity and helpfulness
+4. Validate user can recover and retry
+5. Ensure application doesn't crash or hang","✓ Appropriate error message displayed
+✓ Error prevents invalid triage attempt
+✓ Error message clearly indicates missing AD1 file
+✓ User can recover and select AD1 file
+✓ Application remains stable and responsive",,Not Executed,Medium,Negative Testing,,,,,Local Test Environment,No AD1 evidence,Automated,ad1-web-validation.spec.ts - 'validate AD1 error handling scenarios' test - missing file scenario
+TS007,AD1 Error Handling and Edge Cases,TC014,Handle Invalid AD1 Format,Test system response to non-AD1 file formats,"1. Application is ready for file selection
+2. Invalid file format is available for testing","1. Select a non-AD1 file (e.g., .txt, .jpg, .pdf)
+2. Attempt to start triage process
+3. Verify file format validation occurs
+4. Check error messaging is clear and specific
+5. Ensure user is guided to select correct AD1 format","✓ File format validation prevents invalid files
+✓ Invalid format is rejected appropriately
+✓ Clear error message about required AD1 format
+✓ User guidance provided for correct format
+✓ System maintains stability during validation",,Not Executed,Medium,Negative Testing,,,,,Local Test Environment,Invalid file formats (.txt .jpg .pdf),Automated,Not covered in current script - Requires additional test case for invalid file format
+TS008,AD1 Directory Structure Validation,TC015,Validate AD1 Folder Contents,Ensure proper handling of AD1 directory structures,"1. AD1 evidence is a directory
+2. Directory contains AD1 files","1. Check if AD1 evidence is identified as directory
+2. Enumerate all .ad1 files in the folder
+3. Check for associated metadata files (.adi .ads)
+4. Validate directory structure integrity
+5. Verify file accessibility","✓ AD1 directory structure identified correctly
+✓ All .ad1 files enumerated successfully
+✓ Associated files (.adi .ads) detected if present
+✓ Directory structure integrity confirmed
+✓ All files are accessible",,Not Executed,High,Functional,,,,,Local Test Environment,AD1 directory with multiple files,Automated,ad1-web-validation.spec.ts - checkEvidenceFile() function - directory validation logic
+TS008,AD1 Directory Structure Validation,TC016,Validate Multiple AD1 Files,Ensure proper handling of multiple AD1 files in a directory,"1. AD1 directory contains multiple .ad1 files
+2. Files follow AD1 naming conventions","1. Identify all .ad1 files in directory
+2. Verify each file size and accessibility
+3. Check file naming conventions compliance
+4. Validate file sequence if numbered
+5. Ensure all files are valid AD1 format","✓ Multiple .ad1 files identified correctly
+✓ Each file has valid size and is accessible
+✓ File naming follows AD1 conventions
+✓ File sequence validated if numbered
+✓ All files confirmed as valid AD1 format",,Not Executed,Medium,Functional,,,,,Local Test Environment,Multiple AD1 files in sequence,Automated,ad1-web-validation.spec.ts - 'validate AD1 file format and integrity' test - multiple file validation
+TS009,Performance and Timeout Validation,TC017,Validate AD1 Triage Timeout,Ensure proper handling of AD1 triage timeout scenarios,"1. Large AD1 evidence available for testing
+2. Timeout configuration is set to 30 minutes","1. Monitor AD1 triage duration for large files
+2. Verify timeout configuration (TRIAGE_TIMEOUT: 1800000ms)
+3. Test timeout behavior if processing exceeds limit
+4. Validate timeout error handling and messaging
+5. Check system recovery after timeout","✓ AD1 triage completes within reasonable time
+✓ Timeout configuration properly implemented
+✓ Graceful handling if timeout is exceeded
+✓ Clear messaging about timeout issues
+✓ System recovers properly after timeout",,Not Executed,Medium,Performance,,,,,Local Test Environment,Large AD1 evidence for timeout testing,Automated,ad1-web-validation.spec.ts - TRIAGE_TIMEOUT constant and test.setTimeout() configuration
+TS009,Performance and Timeout Validation,TC018,Validate AD1 Processing Performance,Monitor UI and system performance during AD1 triage,"1. AD1 triage process is running
+2. Performance monitoring tools available","1. Monitor UI responsiveness during AD1 processing
+2. Check browser memory usage and CPU utilization
+3. Verify application performance metrics with AD1 files
+4. Test concurrent user interactions
+5. Validate system resource management","✓ UI remains responsive during AD1 processing
+✓ Memory usage stays within acceptable limits
+✓ CPU utilization is reasonable for AD1 files
+✓ Concurrent operations handled properly
+✓ System resources managed efficiently",,Not Executed,Low,Performance,,,,,Local Test Environment,Performance monitoring tools,Manual Monitoring,Not covered in current script - Requires additional performance monitoring implementation
+TS010,Cross-Browser Compatibility,TC019,Validate Chrome Browser Support for AD1,Ensure full AD1 functionality in Chrome browser,"1. Chrome browser is installed and updated
+2. Test environment supports Chrome","1. Execute all AD1 test cases in Chrome browser
+2. Verify UI rendering and functionality
+3. Check for browser-specific JavaScript issues
+4. Validate performance meets expectations for AD1
+5. Test all interactive elements work correctly","✓ All AD1 test cases pass in Chrome
+✓ UI renders correctly and consistently
+✓ No browser-specific functionality issues
+✓ Performance meets or exceeds expectations
+✓ All interactive elements function properly",,Not Executed,Medium,Compatibility,,,,,Chrome Browser Environment,Chrome browser latest version,Automated,ad1-web-validation.spec.ts - Can be executed with --project=chromium in Playwright config
+TS010,Cross-Browser Compatibility,TC020,Validate Firefox Browser Support for AD1,Ensure full AD1 functionality in Firefox browser,"1. Firefox browser is installed and updated
+2. Test environment supports Firefox","1. Execute all AD1 test cases in Firefox browser
+2. Verify UI rendering and functionality
+3. Check for browser-specific JavaScript issues
+4. Validate performance meets expectations for AD1
+5. Test all interactive elements work correctly","✓ All AD1 test cases pass in Firefox
+✓ UI renders correctly and consistently
+✓ No browser-specific functionality issues
+✓ Performance meets or exceeds expectations
+✓ All interactive elements function properly",,Not Executed,Medium,Compatibility,,,,,Firefox Browser Environment,Firefox browser latest version,Automated,ad1-web-validation.spec.ts - Can be executed with --project=firefox in Playwright config
